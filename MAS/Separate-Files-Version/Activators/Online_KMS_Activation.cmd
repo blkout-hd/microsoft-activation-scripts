@@ -2268,7 +2268,7 @@ exit /b
 
 if not exist "%_dest%\" md "%_dest%\" %nul%
 for /f %%G in ('%psc% "[Guid]::NewGuid().Guid"') do set "randguid=%%G"
-set "_temp=%SystemRoot%\Temp\%Random%%randguid%"
+set "_temp=%SystemRoot%\Temp\MAS_%randguid%"
 
 set nil=
 if %winbuild% LSS 7600 (set _vista=_vista)

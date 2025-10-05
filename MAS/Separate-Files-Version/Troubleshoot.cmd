@@ -1240,7 +1240,9 @@ goto :at_menu
 
 ::  https://stackoverflow.com/a/46268232
 
-set "ddf="%SystemRoot%\Temp\%Random%%Random%%Random%%Random%""
+::  Use PowerShell GUID for cryptographically secure random temp file name
+for /f %%G in ('%psc% "[Guid]::NewGuid().Guid"') do set "tempguid=%%G"
+set "ddf="%SystemRoot%\Temp\MAS_%tempguid%.ddf""
 %nul% del /q /f %ddf%
 echo/.New Cabinet>%ddf%
 echo/.set Cabinet=ON>>%ddf%
